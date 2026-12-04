@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "defaultVideo": "polydeck-strata-presentation",
+  "videos": [
+    {
+      "id": "polydeck-strata-presentation",
+      "title": "Polydeck STRATA Presentation"
+    }
+  ]
+}
