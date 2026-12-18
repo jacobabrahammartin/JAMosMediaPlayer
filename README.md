@@ -51,3 +51,73 @@ python -m unittest discover -s tests -p 'test_*.py'
 MP01 is a foundation, not the JamOS Web/XR resolver integration. No system sounds, image assets, project metadata, local fallbacks, proxy behavior or JamOS application files have been migrated.
 
 Browser package import is capped at 250 MiB uncompressed, 500 entries and 90 MiB per file; use the desktop Git publisher for a larger validated package. The Python Git publisher packages under the same site budget, preserves original bytes and supports up to 5,000 ZIP entries.
+
+## MP02 — independent media storage and migration (0.6.0)
+
+The original player and publisher are retained. Open **[Dedicated media storage](storage.html)** from the existing developer workspace.
+
+### One-time initialization and automated transfer
+
+The new manager creates only the two named, **public storage-only** repositories
+`JAMosMediaAudio` and `JAMosMediaVideo` under the same owner. A short-lived
+GitHub token is entered locally in the live publisher. For fine-grained tokens,
+the relevant rights are Administration/repository creation, Contents,
+Workflows, Actions, and Pages write; the token must be permitted to create and
+access the new repositories, and update the central catalog. A classic
+`repo` and `workflow` token is an alternative. Revoke temporary tokens after use.
+No token is saved in source, GitHub Actions, browser storage, or public requests.
+
+1. Select **Initialize & migrate both libraries**. The manager creates or
+   resumes only matching storage repositories, installs a manifest, a pinned
+   source inventory and GitHub Actions workflow, and enables workflow-based
+   Pages. It refuses nonempty unmarked repositories and existing incompatible
+   Pages settings. It dispatches the two migration jobs.
+2. GitHub Actions fetches the 36 current MP3/MP4 files directly from the pinned
+   JamOS source commit, validates exact Git SHA-1 object identity, file length,
+   and known SHA-256 hashes, checks codec/duration and a short decode using
+   ffprobe/ffmpeg, retains immutable copies in its own repository, and deploys
+   a dedicated Pages artifact. The phone does not download or upload the
+   entire media collection. Each target has an independent 950 MB budget.
+3. Wait for both jobs to succeed, then select **Verify & register hosted assets**.
+   Both manifest inventories and both first/last byte ranges for every file
+   must verify before the central catalog is committed. The catalog does not
+   advertise unverified migration assets. The existing Start pilot is promoted
+   only upon a matching SHA-256; its prior direct URL remains present.
+4. Select **Refresh public links** after the central Pages deployment. Every
+   registered item has a distinct direct stream address and individual player
+   URL. The list includes the original local path and consumer scope, forming
+   the integration contract for MP03.
+
+The pinned inventory contains 23 videos (760,114,133 bytes) and 13 audio files
+(152,108,975 bytes). The four absent, referenced audio tracks remain pending
+until their original files are available. Main-section videos and the existing
+music playlist are shared; subsection videos remain Web-scoped because the
+current XR subsection uses a separate proxy contract. XR Gateway background
+music remains XR-only. The dual-use boot tone is hosted for its music use but
+must also stay bundled for startup. System sound effects, proxies, icons,
+box art, artwork, all source JamOS files and existing deployments remain
+unchanged. No source deletion or Web/XR resolver change happens in MP02.
+
+Individual media IDs and player links are stable; direct stream addresses
+include immutable content revisions. Revisions remain available unless retired
+in a future approved cleanup. The original progressive files are preserved
+byte-for-byte; HLS packaging for future variants remains available in the
+MP01 tools. Long absent tracks and future new media intake to the dedicated
+targets are follow-up work. Catalog registration verifies delivery and seek
+range responses, not headset playback or complete network download hashes.
+The storage runner validates SHA-256 before deployment.
+
+### MP02 tests
+
+```sh
+node --test tests/catalog.test.mjs tests/storage.test.mjs tests/publisher.test.mjs
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+Tests cover the pinned inventory, unique direct/player URLs, manifest and
+scope validation, traversal rejection, compatibility with the old catalog,
+two actual byte-range responses (mock HTTP), bootstrap and registration
+transactions (mock GitHub), media copy and artifact staging (real ffmpeg and
+byte fingerprints), corruption rejection, repeat migration, and the actual
+MP01 audio source fingerprint. Live provisioning requires the user's GitHub
+token in the publisher and is not yet exercised by these offline tests.

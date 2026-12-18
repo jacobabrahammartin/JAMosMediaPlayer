@@ -1,14 +1,19 @@
 /**
- * MP01 catalog contract. Runtime ES modules use JSDoc types to match the
+ * MP02 catalog contract. Runtime ES modules use JSDoc types to match the
  * existing build-free JAMosMediaPlayer deployment; no additional loader.
  * @typedef {'audio'|'video'} MediaKind
  * @typedef {'shared'|'web'|'xr'|'unassigned'} MediaScope
- * @typedef {{format:'mp3'|'mp4'|'hls',path:string,bytes?:number,sha256?:string}} MediaSource
+ * @typedef {{format:'mp3'|'mp4'|'hls',path:string,target?:'audio'|'video',bytes?:number,sha256?:string}} MediaSource
  * @typedef {{id:string,kind:MediaKind,title:string,scope:MediaScope,revision:string,sources:MediaSource[],duration?:number,legacy?:boolean}} MediaEntry
  */
 export const CATALOG_PATH = 'media-catalog.json';
 export const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const MEDIA_KINDS = Object.freeze(['video', 'audio']);
+// Explicit sibling Pages storage targets; no untrusted URL or origin in a catalog.
+export const STORAGE_TARGETS = Object.freeze({
+    audio: Object.freeze({repository: 'JAMosMediaAudio'}),
+    video: Object.freeze({repository: 'JAMosMediaVideo'})
+});
 const scopes = new Set(['shared', 'web', 'xr', 'unassigned']);
 const formats = {audio: {mp3: '.mp3'}, video: {mp4: '.mp4', hls: '.m3u8'}};
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
@@ -28,6 +33,7 @@ export function validateEntry(entry) {
     const seen = new Set();
     for (const source of entry.sources) {
         const ext = formats[entry.kind][source?.format];
+        assert(source.target === undefined || (source.target === entry.kind && entry.legacy !== true && Object.hasOwn(STORAGE_TARGETS, source.target)), 'Invalid media storage target.');
         assert(ext && safePath(source.path) && source.path.startsWith(prefix) && source.path.endsWith(ext), 'Invalid or cross-scope media source path.');
         assert(!seen.has(source.format), 'Duplicate source format.');
         seen.add(source.format);
@@ -63,8 +69,14 @@ export function mergeEntry(catalog, entry) {
 
 export function resolveSource(source, base = new URL('./', import.meta.url)) {
     assert(safePath(source?.path), 'Unsafe source path.');
-    const url = new URL(source.path, base);
-    assert(url.origin === base.origin && url.pathname.startsWith(base.pathname), 'Source escapes hosting root.');
+    assert(base instanceof URL && base.pathname.endsWith('/'), 'Invalid control-plane base.');
+    const target = source.target;
+    assert(target === undefined || Object.hasOwn(STORAGE_TARGETS, target), 'Unknown storage target.');
+    const root = target === undefined ? base : new URL('../' + STORAGE_TARGETS[target].repository + '/', base);
+    assert(root.origin === base.origin, 'Storage must use the configured Pages origin.');
+    assert(target === undefined || source.path.startsWith('streams/' + target + '/'), 'Storage kind/path mismatch.');
+    const url = new URL(source.path, root);
+    assert(url.origin === root.origin && url.pathname.startsWith(root.pathname), 'Source escapes hosting root.');
     return url.href;
 }
 

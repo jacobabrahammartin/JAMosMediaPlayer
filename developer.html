@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com https://jacobabrahammartin.github.io; img-src blob: data:; media-src blob:; base-uri 'none'; form-action 'none'"><title>JAMos Media Publisher</title>
 <style> *{box-sizing:border-box} :root{color-scheme:dark;font:16px system-ui,sans-serif;background:#0b1018;color:#eff4fb} body{margin:0} main{max-width:780px;margin:auto;padding:24px 16px 60px} header{margin-bottom:28px} .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a4b6cc} h1{font-size:clamp(28px,6vw,44px);margin:8px 0} h2{font-size:18px;margin:0 0 14px} p,small{color:#aebbd0;line-height:1.5} section{background:#141c28;border:1px solid #344152;border-radius:16px;padding:18px;margin:16px 0} label{display:block;margin:12px 0 6px;font-weight:600} input,button,select{font:inherit;min-height:44px;border-radius:9px;border:1px solid #4b5d75;padding:10px;background:#0d1420;color:#eff4fb;width:100%} button{background:#b32a40;border-color:#cf5365;font-weight:700;cursor:pointer} button.secondary{background:#26344a;border-color:#4b5d75} button:disabled{opacity:.45;cursor:not-allowed} a{color:#b9d9ff} .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px} #status{white-space:pre-wrap;overflow-wrap:anywhere} output{display:block;overflow-wrap:anywhere;margin:12px 0} progress{width:100%;height:12px;accent-color:#e14e66} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .grid label{font-size:14px} @media(max-width:420px){.grid{grid-template-columns:1fr}} [hidden]{display:none!important}</style></head>
-<body><main><header><div class="eyebrow">JAMos / Developer workspace</div><h1>Media Publisher</h1><p>One publishing workspace for video and audio. Existing presentations and direct-file publishing remain supported. Nothing is marked ready until hosted files have been checked.</p></header>
+<body><main><header><div class="eyebrow">JAMos / Developer workspace</div><h1>Media Publisher</h1><p>One publishing workspace for video and audio. Existing presentations and direct-file publishing remain supported. Nothing is marked ready until hosted files have been checked.</p><p><a href="storage.html">MP02 — Initialize dedicated audio/video hosting &amp; migrate JamOS media</a></p></header>
 <section><h2>1. Connect to GitHub</h2><p>Target: <strong>jacobabrahammartin/JAMosMediaPlayer</strong> · main</p><label for="token">Fine-grained GitHub token (Contents: read and write)</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste locally, never in chat"><p><small>The token stays in this page's input field and memory; it is sent only to api.github.com and never committed. The hosted developer page itself is public; write access requires your GitHub token. Create a repository-scoped token in <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub settings</a>. Enable Pages once in <a href="https://github.com/jacobabrahammartin/JAMosMediaPlayer/settings/pages" target="_blank" rel="noopener noreferrer">repository settings</a> using main / (root).</small></p><button class="secondary" id="connect">Verify repository access</button></section>
 <section><h2>2. Select media or a release</h2><label for="kind">Publishing mode</label><select id="kind"><option value="release">Complete platform release ZIP (first setup or milestone)</option><option value="video">Single MP4 (new presentation)</option><option value="media">Prepared HLS media ZIP (legacy presentation)</option><option value="audio">Single MP3 (audio stream)</option><option value="stream">MP01 verified video / audio package ZIP</option></select><label for="file">Local file</label><input id="file" type="file" accept=".zip"><div id="videoOptions" hidden><label for="title">Media title</label><input id="title" maxlength="150" placeholder="Presentation title"><label for="slug">Unique media ID</label><input id="slug" maxlength="100" placeholder="my-presentation"><label for="scope">Existing asset scope</label><select id="scope"><option value="unassigned">Not assigned yet</option><option value="shared">Shared Web / XR</option><option value="web">Web only</option><option value="xr">XR only</option></select><div class="grid" id="fadeOptions"><label>Visual fade in (s)<input id="vi" type="number" min="0" max="120" step="0.1" value="0"></label><label>Visual fade out (s)<input id="vo" type="number" min="0" max="120" step="0.1" value="0"></label><label>Audio fade in (s)<input id="ai" type="number" min="0" max="120" step="0.1" value="0"></label><label>Audio fade out (s)<input id="ao" type="number" min="0" max="120" step="0.1" value="0"></label></div><p id="fileAdvice"><small>MP4 up to 64 MiB; original MP3 up to 90 MiB. For larger sources or adaptive HLS, use the MP01 Python media pipeline. System sounds and image assets should remain local to JamOS.</small></p></div><button id="publish" disabled>Validate and publish in one commit</button></section>
 <section><h2>3. Deployment verification</h2><progress id="progress" max="1" value="0"></progress><p id="status" role="status" aria-live="polite">Connect first.</p><label for="verifyKind">Media type to verify</label><select id="verifyKind"><option value="video">Video</option><option value="audio">Audio</option></select><label for="verifyId">Media ID to verify</label><input id="verifyId" value="polydeck-strata-presentation" maxlength="100"><button id="verify" class="secondary">Check hosted media</button><output id="link" hidden></output><div class="row"><button id="copy" disabled>Copy streaming link</button><button id="open" disabled class="secondary">Open player</button></div><p><small>Asset verification is not a playback test. Open the presentation and confirm audio, video, seeking and fullscreen before sharing. The simple <a href="./audio.html">audio playlist</a> uses the same published catalog.</small></p></section></main>
 <script type="module">
-import {validateCatalog, validateEntry, mergeEntry, findMedia, safePath as safeCatalogPath} from "./media-catalog.js";
+import {validateCatalog, validateEntry, mergeEntry, findMedia, resolveSource, safePath as safeCatalogPath} from "./media-catalog.js";
 //#region Contracts and state
 const $=id=>document.getElementById(id), API='https://api.github.com/repos/jacobabrahammartin/JAMosMediaPlayer', BASE='https://jacobabrahammartin.github.io/JAMosMediaPlayer/', MiB=1048576;
 const state={access:'disconnected',operation:'idle',link:'',revision:'',verifyKind:'video'};
@@ -32,7 +32,7 @@ async function upload(files,initial,message){const entries=[];let count=0;for(co
 //#endregion
 //#region ZIP ingestion and release validation
 const safePath=p=>/^[A-Za-z0-9._/-]+$/.test(p)&&!p.startsWith('/')&&!p.split('/').some(s=>!s||s==='.'||s==='..'||s==='.git'||s==='.github');
-const allowedRoot=new Set(['index.html','developer.html','404.html','library.json','README.md','.nojekyll','engine.js','menu.js','mixer.js','player.js','style.css','ui.js','version.json','audio.html','audio-player.js','media-catalog.js','media-catalog.json','mp01-package.json','tools/media_pipeline.py','tests/test_pipeline.py','tests/catalog.test.mjs','tests/publisher.test.mjs']);
+const allowedRoot=new Set(['index.html','developer.html','404.html','library.json','README.md','.nojekyll','engine.js','menu.js','mixer.js','player.js','style.css','ui.js','version.json','audio.html','audio-player.js','media-catalog.js','media-catalog.json','mp01-package.json','tools/media_pipeline.py','storage.html','storage-manager.js','mp02/inventory.json','mp02/migrate.py','mp02/storage-workflow.yml','tests/test_pipeline.py','tests/catalog.test.mjs','tests/publisher.test.mjs','tests/storage.test.mjs','tests/test_mp02.py']);
 const allowedPath=p=>safePath(p)&&(allowedRoot.has(p)||/^media\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9._-]+$/.test(p)||/^streams\/(?:video|audio)\/[a-z0-9]+(?:-[a-z0-9]+)*\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(p));
 const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let bit=0;bit<8;bit++)c=(c>>>1)^((c&1)?0xedb88320:0);return c>>>0});const crc32=bytes=>{let c=0xffffffff;for(const b of bytes)c=(c>>>8)^crcTable[(c^b)&255];return (c^0xffffffff)>>>0};
 async function inflateBounded(raw,size){const reader=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),out=new Uint8Array(size);let offset=0;try{for(;;){const {done,value}=await reader.read();if(done)break;assert(offset+value.length<=size,'ZIP entry inflated beyond declared size.');out.set(value,offset);offset+=value.length}assert(offset===size,'ZIP inflated size mismatch.');return out}finally{await reader.cancel().catch(()=>{});reader.releaseLock()}}
@@ -67,14 +67,14 @@ function hlsDependencies(texts,files,main){
         const text=texts.get(path);assert(typeof text==='string'&&text.startsWith('#EXTM3U')&&!/URI=/i.test(text),'Unsupported HLS URI or manifest.');
         const master=text.includes('#EXT-X-STREAM-INF:');assert(master||text.includes('#EXT-X-ENDLIST'),'Incomplete VOD playlist.');
         const refs=playlistFiles(text),base=path.slice(0,path.lastIndexOf('/')+1);assert(refs.length>0,'Empty HLS playlist.');
-        for(const ref of refs){assert(/^[A-Za-z0-9_-]+\.(m3u8|ts)$/.test(ref),'Unsafe HLS reference.');const target=base+ref;assert(files.has(target),'Missing '+target);used.add(target);if(master){assert(ref.endsWith('.m3u8'),'Master must reference media playlists.');visit(target,new Set([...stack,path]))}else assert(ref.endsWith('.ts'),'Expected MPEG-TS segment.')}
+        for(const ref of refs){assert(/^[A-Za-z0-9_-]+\.(m3u8|ts)$/.test(ref),'Unsafe HLS reference.');const target=base+ref;assert(files.has(target),'Missing '+target);used.add(target);if(master){assert(ref.endsWith('.m3u8'),'Master must reference media playlists.');visit(target,new Set([...stack,path]),target)}else assert(ref.endsWith('.ts'),'Expected MPEG-TS segment.')}
     }
     visit(main,new Set());assert(visited.size===texts.size&&used.size===files.size,'Unreferenced media files.');
 }
 async function buildStreamPackage(file){
     const files=await unzip(file);assert(files.has('mp01-package.json'),'Missing MP01 package manifest.');
     const raw=json(files.get('mp01-package.json'));files.delete('mp01-package.json');assert(raw.schemaVersion===1,'Unsupported package version.');
-    const entry=validateEntry(raw.entry);assert(!entry.legacy&&entry.sources.length===1,'Unexpected package source contract.');
+    const entry=validateEntry(raw.entry);assert(!entry.legacy&&entry.sources.length===1&&entry.sources[0].target===undefined,'Unexpected package source contract.');
     const prefix=`streams/${entry.kind}/${entry.id}/${entry.revision}/`,manifest=raw.files;
     assert(manifest&&Object.keys(manifest).length===files.size,'ZIP does not match manifest.');
     const texts=new Map();
@@ -100,7 +100,7 @@ async function publish(){
     }else if(mode==='release'){
         files=await unzip(file);const lib=validate(files);id=lib.defaultVideo;
         // Older release ZIPs must not roll back the new publisher/catalog or remove hosted registrations.
-        ['media-catalog.json','media-catalog.js','audio.html','audio-player.js','tools/media_pipeline.py'].forEach(p=>assert(files.has(p),'MP01-aware release required: '+p));
+        ['media-catalog.json','media-catalog.js','audio.html','audio-player.js','tools/media_pipeline.py','storage.html','storage-manager.js','mp02/inventory.json','mp02/migrate.py','mp02/storage-workflow.yml'].forEach(p=>assert(files.has(p),'MP01-aware release required: '+p));
         const incoming=validateCatalog(json(files.get('media-catalog.json')));
         assert(current.entries.every(e=>JSON.stringify(findMedia(incoming,e.kind,e.id))===JSON.stringify(e)),'Release cannot discard or silently replace registered streams.');
         const existing=tree.tree.filter(e=>e.type==='blob'&&(e.path.startsWith('media/')||e.path.startsWith('streams/')));
@@ -124,19 +124,19 @@ async function publish(){
 async function publicGet(path,method='GET'){const url=new URL(path,BASE);assert(url.origin===new URL(BASE).origin&&url.pathname.startsWith(new URL(BASE).pathname),'Invalid verification path');const r=await fetch(url,{method,cache:'no-store',redirect:'error'});assert(r.ok,`Not ready: ${path} (HTTP ${r.status}). Check Pages settings or deployment status.`);return r}
 async function verifyCatalog(entry){
     const seen=new Set();
-    async function verifyPath(path,stack=new Set()){
+    async function verifyPath(path,stack=new Set(),target){
         assert(safeCatalogPath(path)&&!stack.has(path),'Invalid hosted media path.');if(seen.has(path))return;seen.add(path);
-        const response=await publicGet(path,'HEAD');assert(!response.headers.get('content-type')?.includes('text/html'),'Unexpected HTML response: '+path);
+        const url=resolveSource({path,target},new URL(BASE));const response=await fetch(url,{method:'HEAD',cache:'no-store',redirect:'error'});assert(response.ok,'Missing hosted media '+path);assert(!response.headers.get('content-type')?.includes('text/html'),'Unexpected HTML response: '+path);
         if(path.endsWith('.m3u8')){
-            const text=await (await publicGet(path)).text();assert(text.startsWith('#EXTM3U')&&!/URI=/i.test(text),'Unsupported hosted HLS playlist.');
+            const playlist=await fetch(url,{cache:'no-store',redirect:'error'});assert(playlist.ok,'Missing hosted playlist');const text=await playlist.text();assert(text.startsWith('#EXTM3U')&&!/URI=/i.test(text),'Unsupported hosted HLS playlist.');
             const master=text.includes('#EXT-X-STREAM-INF:'),refs=playlistFiles(text);assert(refs.length>0&&(master||text.includes('#EXT-X-ENDLIST')),'Incomplete hosted VOD.');
-            for(const ref of refs){assert(/^[A-Za-z0-9_-]+\.(m3u8|ts)$/.test(ref)&&ref.endsWith(master?'.m3u8':'.ts'),'Invalid hosted playlist reference.');await verifyPath(path.slice(0,path.lastIndexOf('/')+1)+ref,new Set([...stack,path]));}
+            for(const ref of refs){assert(/^[A-Za-z0-9_-]+\.(m3u8|ts)$/.test(ref)&&ref.endsWith(master?'.m3u8':'.ts'),'Invalid hosted playlist reference.');await verifyPath(path.slice(0,path.lastIndexOf('/')+1)+ref,new Set([...stack,path]),target);}
         }
     }
     for(const source of entry.sources){
-        await verifyPath(source.path);
+        await verifyPath(source.path,new Set(),source.target);
         if(source.format==='mp3'||source.format==='mp4'){
-            const url=new URL(source.path,BASE);
+            const url=resolveSource(source,new URL(BASE));
             const response=await fetch(url,{headers:{Range:'bytes=0-0'},cache:'no-store',redirect:'error'});
             const type=response.headers.get('content-type')||'';
             const range=response.headers.get('content-range')||'';

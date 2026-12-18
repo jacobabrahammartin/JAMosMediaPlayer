@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 1,
+  "pass": "MP02",
+  "source": {
+    "repository": "jacobabrahammartin/JamOS-XR",
+    "tree": "819febccc3097e4b3f9130a0b28f5addb7486ec3",
+    "ref": "c6f6e0935a47897e1d1e922f9f49aae0bd52a4a6"
+  },
+  "entries": [
+    {
+      "kind": "video",
+      "id": "cube-vortex-experiments",
+      "title": "Cube Vortex Experiments",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/Cube Vortex Experiments.mp4",
+      "sourcePath": "site/videos/Cube Vortex Experiments.mp4",
+      "gitBlob": "fc61af63d849ce9d50cbc1fe15a2f2c44797c403",
+      "bytes": 50833809,
+      "sha256": "4cc7594048e317ee5a48b4053fa687360f9866eaaf0b839a7b252935dc90e4d5",
+      "duration": 34.966667
+    },
+    {
+      "kind": "video",
+      "id": "j-a-m-os-xr",
+      "title": "J.A.M OS XR",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/J.A.M OS XR.mp4",
+      "sourcePath": "site/videos/J.A.M OS XR.mp4",
+      "gitBlob": "983b1bc68360884c8e2085a612e37fa16ee83f82",
+      "bytes": 61128864,
+      "sha256": "4bd1f73ca88e0e6d04abe826992b6214b91b8b8bb069a8631cbd30ddf7ee540d",
+      "duration": 274.808005
+    },
+    {
+      "kind": "video",
+      "id": "m-r-roboto",
+      "title": "M.R.Roboto",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/M.R.Roboto.mp4",
+      "sourcePath": "site/videos/M.R.Roboto.mp4",
+      "gitBlob": "cf74448d1f4beb9abe42e1a8cbc73c6ca9c59ae4",
+      "bytes": 46576093,
+      "sha256": "d7a7da05b6ce9b56e271f977aaef420480279616a22855b31f8d42555d605d14",
+      "duration": 108.988
+    },
+    {
+      "kind": "video",
+      "id": "ftpxr",
+      "title": "FTPXR",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/FTPXR.mp4",
+      "sourcePath": "site/videos/FTPXR.mp4",
+      "gitBlob": "ba9213620aa8672b52bb9171dd08d0be06e2aaca",
+      "bytes": 8067817,
+      "sha256": "ccfd32da769d8b728200fadca48d27e2ab109397c4eb01932fd4e62b358475eb",
+      "duration": 85.777007
+    },
+    {
+      "kind": "video",
+      "id": "comptia-xr",
+      "title": "CompTIA XR",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/CompTIA XR.mp4",
+      "sourcePath": "site/videos/CompTIA XR.mp4",
+      "gitBlob": "a53626d17476cb7c39e24f9bfcbde740f3461129",
+      "bytes": 57557860,
+      "sha256": "7d7056e9862e1bf7618e43a46fe86f4f31f1a5a6b1b422af022f7402f77edb4d",
+      "duration": 84.366667
+    },
+    {
+      "kind": "video",
+      "id": "anti-gravity-bowling",
+      "title": "Anti-Gravity Bowling",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/Anti-Gravity Bowling.mp4",
+      "sourcePath": "site/videos/Anti-Gravity Bowling.mp4",
+      "gitBlob": "4d2850abf6d9845697185275518d6f8da83b01c0",
+      "bytes": 60271865,
+      "sha256": "950ceff388c5d6709836e50dc90b553568590eb9f6a2bb1c247c06e06b5f7507",
+      "duration": 138
+    },
+    {
+      "kind": "video",
+      "id": "laser-eyes-xr",
+      "title": "Laser Eyes XR",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/Laser Eyes XR.mp4",
+      "sourcePath": "site/videos/Laser Eyes XR.mp4",
+      "gitBlob": "9e04c4dcdb7d084101a6e718543982fac917f6ad",
+      "bytes": 43022336,
+      "sha256": "3fbc1e5483ba7f39b9099801a93335f50323be1f89350dbeaf773240c9504374",
+      "duration": 69.887
+    },
+    {
+      "kind": "video",
+      "id": "general-project-showreel",
+      "title": "General Project Showreel",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/General Project Showreel.mp4",
+      "sourcePath": "site/videos/General Project Showreel.mp4",
+      "gitBlob": "8c50f55e0db201a4fb09d819a75b2dd24e84e663",
+      "bytes": 56894673,
+      "sha256": "f5b80e42a03f6a264684a69667be283bc6e768bbb3ab6e01cbfbb44fe482afcc",
+      "duration": 325.96
+    },
+    {
+      "kind": "video",
+      "id": "arturnia",
+      "title": "Arturnia",
+      "scope": "shared",
+      "scopeEvidence": "Main sections and XR authored project-video resolver",
+      "localPath": "videos/Arturnia.mp4",
+      "sourcePath": "site/videos/Arturnia.mp4",
+      "gitBlob": "8e39d89034fad5c1cb3ab4fb87d1d38b5d4b0802",
+      "bytes": 61314111,
+      "sha256": "00cc704d37366df798baf6d631a30c9e508b2c64c9c0f6dfc191da01785f8ccf",
+      "duration": 110.9
+    },
+    {
+      "kind": "video",
+      "id": "xr-bootcamp-tic-tac-toe",
+      "title": "XR Bootcamp - Tic-Tac-Toe",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/unity/1/video.mp4",
+      "sourcePath": "site/projects_subdirs/unity/1/video.mp4",
+      "gitBlob": "0ff7af5ee8cd5bddda8a88b8c0eb59c1ca6fd7f3",
+      "bytes": 26510033,
+      "sha256": "c119b0b38bf29a3d79c7453fe36351cba2cd52847239b2f06b2baa633f3b7222",
+      "duration": 84.872
+    },
+    {
+      "kind": "video",
+      "id": "toy-rocket-emoji-animations",
+      "title": "Toy Rocket & Emoji Animations",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/unity/2/video.mp4",
+      "sourcePath": "site/projects_subdirs/unity/2/video.mp4",
+      "gitBlob": "529c6934d2fe77f189dc06a433796a5bd6f215c4",
+      "bytes": 19819470,
+      "sha256": "6b893f58162afd7b1d9d317f8f7e0dfb33a1872b15051e45ca023ffc1c3540fe",
+      "duration": 87.441176
+    },
+    {
+      "kind": "video",
+      "id": "jaron-lanier-glass-sculpture",
+      "title": "Jaron Lanier - Glass Sculpture",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/unity/3/video.mp4",
+      "sourcePath": "site/projects_subdirs/unity/3/video.mp4",
+      "gitBlob": "822897ca6c238ea7b10e1f2bb205c592f1aded66",
+      "bytes": 38293882,
+      "sha256": "f5f4ce2f358d92804ce50c0ef23c30f7ed633418eb102e2b0f237564843ea80d",
+      "duration": 148
+    },
+    {
+      "kind": "video",
+      "id": "mazebot-experiment",
+      "title": "MazeBot Experiment",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/unity/4/video.mp4",
+      "sourcePath": "site/projects_subdirs/unity/4/video.mp4",
+      "gitBlob": "ea0836cdeff3a5e67ef15eff2f05785eb9039582",
+      "bytes": 9203615,
+      "sha256": "db086167a56416b66d665a68dd4edb6eda02defb6a3b58109e224e73c0a1dc95",
+      "duration": 63
+    },
+    {
+      "kind": "video",
+      "id": "block-tower-experiment",
+      "title": "Block Tower Experiment",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/unity/5/video.mp4",
+      "sourcePath": "site/projects_subdirs/unity/5/video.mp4",
+      "gitBlob": "2786168c07eabf2db6c8217036d3add5c931b5d3",
+      "bytes": 6360809,
+      "sha256": "57a1dfab0a38124c3ccc0038e046543edfe592902377ecef7dc981ddc00d1ee1",
+      "duration": 116
+    },
+    {
+      "kind": "video",
+      "id": "ux-design-portfolio",
+      "title": "UX Design Portfolio",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/ux/1/video.mp4",
+      "sourcePath": "site/projects_subdirs/ux/1/video.mp4",
+      "gitBlob": "543947f20c30e59f88ba79c8874f93922633e8b6",
+      "bytes": 3691504,
+      "sha256": "31bb84215c85f20f2413b7f004dd94bb6648058e055ee1a6c037e3528ad5a04a",
+      "duration": 57.929
+    },
+    {
+      "kind": "video",
+      "id": "it-support-portfolio",
+      "title": "IT Support Portfolio",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/ux/2/video.mp4",
+      "sourcePath": "site/projects_subdirs/ux/2/video.mp4",
+      "gitBlob": "071e68851832fcd83c970c6e2c5203a5ff9fee83",
+      "bytes": 17994645,
+      "sha256": "d009c2a4b65ad0e270dea7f9711d37bc9ab96b58218afe70163ea1912b121a0a",
+      "duration": 86.357
+    },
+    {
+      "kind": "video",
+      "id": "alive-performance-studio",
+      "title": "ALIVE Performance Studio",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/ux/3/video.mp4",
+      "sourcePath": "site/projects_subdirs/ux/3/video.mp4",
+      "gitBlob": "0541a3aa5b777f63ccd24f2154e09fd8161b8d4e",
+      "bytes": 8664084,
+      "sha256": "f94b2dc1b26123db0e1c816b888c4fbe3752563f6c88a4c7cfb26fe55af548ce",
+      "duration": 66.779
+    },
+    {
+      "kind": "video",
+      "id": "virtual-espresso-lab",
+      "title": "Virtual Espresso Lab",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/ux/4/video.mp4",
+      "sourcePath": "site/projects_subdirs/ux/4/video.mp4",
+      "gitBlob": "49bfc805b7388f5b660dcc73f63c0cedb9f27bad",
+      "bytes": 48230639,
+      "sha256": "2612ad846bb968ebda02479e62ffb52161d7da2972411af4d3dd03f97cf65013",
+      "duration": 257.370998
+    },
+    {
+      "kind": "video",
+      "id": "gucci-gundam-suit",
+      "title": "Gucci Gundam Suit",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/3d/1/video.mp4",
+      "sourcePath": "site/projects_subdirs/3d/1/video.mp4",
+      "gitBlob": "c26a96718b1c5bb4bb5feb2081d03aa7473feb1e",
+      "bytes": 6469764,
+      "sha256": "fa4fc8d92810ceae691ab49edd547f83c02e75c78f7235402804bd3217b93976",
+      "duration": 34.5
+    },
+    {
+      "kind": "video",
+      "id": "baby-dragons",
+      "title": "Baby Dragons",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/3d/2/video.mp4",
+      "sourcePath": "site/projects_subdirs/3d/2/video.mp4",
+      "gitBlob": "1b1658ff04accf30dbb1ca6715d44459c378e02b",
+      "bytes": 7636411,
+      "sha256": "6b09639e8ba4aa331cf0517144d1142c691ea66bdbda76c5cacd4d7241f4c65f",
+      "duration": 17
+    },
+    {
+      "kind": "video",
+      "id": "lava-lamp-lab",
+      "title": "Lava Lamp Lab",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/3d/3/video.mp4",
+      "sourcePath": "site/projects_subdirs/3d/3/video.mp4",
+      "gitBlob": "e346b9e0e1f283979080c00ed6782d0ab8b61dd2",
+      "bytes": 57691504,
+      "sha256": "b6f83bc51fd54e1ab57b585bd8a0ac24b46875a422f8a1c398e65fc4d1d54109",
+      "duration": 113.571378
+    },
+    {
+      "kind": "video",
+      "id": "mentorme-collective-ux-track-lead",
+      "title": "MentorMe Collective - UX Track Lead",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/curriculum/1/video.mp4",
+      "sourcePath": "site/projects_subdirs/curriculum/1/video.mp4",
+      "gitBlob": "fefb731628ff1bb56a94ea36e34af7617d27e50c",
+      "bytes": 16089460,
+      "sha256": "56a35722533d637b090476543bb6be8df79cd6931e8ea33d35c56610f835c1c5",
+      "duration": 98.933333
+    },
+    {
+      "kind": "video",
+      "id": "skillademia-nomad-sculpt",
+      "title": "Skillademia - Nomad Sculpt",
+      "scope": "web",
+      "scopeEvidence": "Web-only project-catalog.json; XR subsection continues to use its existing proxy contract",
+      "localPath": "projects_subdirs/curriculum/2/video.mp4",
+      "sourcePath": "site/projects_subdirs/curriculum/2/video.mp4",
+      "gitBlob": "f61c643bda648477dc06edbf2cbf6c3281b5b854",
+      "bytes": 47790885,
+      "sha256": "fd40effde2b1bb87c59464e95118a44e322b9713539a261557cf9e4f0d74fa66",
+      "duration": 220.402
+    },
+    {
+      "kind": "audio",
+      "id": "boot-music",
+      "title": "System Boot Sequence",
+      "scope": "web",
+      "scopeEvidence": "Web fallback/startup music; XR reuse not confirmed",
+      "localPath": "audio/boot-music.mp3",
+      "sourcePath": "site/audio/boot-music.mp3",
+      "gitBlob": "64944aac0b3edd495f89d9975b6fe21036a7acc8",
+      "bytes": 2216316
+    },
+    {
+      "kind": "audio",
+      "id": "boot-tone",
+      "title": "Deep Void Ambience (boot tone)",
+      "scope": "web",
+      "scopeEvidence": "Web fallback/startup music; XR reuse not confirmed",
+      "localPath": "audio/boot-tone.mp3",
+      "sourcePath": "site/audio/boot-tone.mp3",
+      "gitBlob": "c4f719119ae7ea0c4e6c313564249826a28f2073",
+      "bytes": 108388,
+      "preserveLocal": true
+    },
+    {
+      "kind": "audio",
+      "id": "cyber-spacebar",
+      "title": "Cyberspace Bar",
+      "scope": "web",
+      "scopeEvidence": "Web fallback/startup music; XR reuse not confirmed",
+      "localPath": "audio/cyber-spacebar.mp3",
+      "sourcePath": "site/audio/cyber-spacebar.mp3",
+      "gitBlob": "fe77fe8b1b3149e7f51220d419340351d252c9ad",
+      "bytes": 6252597
+    },
+    {
+      "kind": "audio",
+      "id": "desert-of-lost-data",
+      "title": "Desert Of Lost Data",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/desert-of-lost-data.mp3",
+      "sourcePath": "site/audio/desert-of-lost-data.mp3",
+      "gitBlob": "c9f3b4266e292d97c0fe7cbad2d46d416488f992",
+      "bytes": 9368483
+    },
+    {
+      "kind": "audio",
+      "id": "emerging-creation",
+      "title": "Emerging Creation",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/emerging-creation.mp3",
+      "sourcePath": "site/audio/emerging-creation.mp3",
+      "gitBlob": "76185a5f25c0e4ed54dcfe07bef7b703ba3f21e2",
+      "bytes": 12713201
+    },
+    {
+      "kind": "audio",
+      "id": "gognopedie1",
+      "title": "Gognopedie1",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/gognopedie1.mp3",
+      "sourcePath": "site/audio/gognopedie1.mp3",
+      "gitBlob": "ec9e046c9cbf78ba15e72414c2dd14d20968479b",
+      "bytes": 4083309
+    },
+    {
+      "kind": "audio",
+      "id": "heaven-drive",
+      "title": "Heaven Drive",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/heaven-drive.mp3",
+      "sourcePath": "site/audio/heaven-drive.mp3",
+      "gitBlob": "e096a0492793c1b9722f53133c7d9dbe197c1aff",
+      "bytes": 1924449
+    },
+    {
+      "kind": "audio",
+      "id": "jump-button",
+      "title": "Jump Button",
+      "scope": "web",
+      "scopeEvidence": "Web fallback/startup music; XR reuse not confirmed",
+      "localPath": "audio/jump-button.mp3",
+      "sourcePath": "site/audio/jump-button.mp3",
+      "gitBlob": "f63dcfa43783425e04ab810bdd3c3466bdb8e5ce",
+      "bytes": 4230189
+    },
+    {
+      "kind": "audio",
+      "id": "landing-home",
+      "title": "Landing Home",
+      "scope": "web",
+      "scopeEvidence": "Web fallback/startup music; XR reuse not confirmed",
+      "localPath": "audio/landing-home.mp3",
+      "sourcePath": "site/audio/landing-home.mp3",
+      "gitBlob": "814863e586b5193899d426adfd796ae5d2d5ff66",
+      "bytes": 6532212
+    },
+    {
+      "kind": "audio",
+      "id": "start",
+      "title": "Start",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/start.mp3",
+      "sourcePath": "site/audio/start.mp3",
+      "gitBlob": "d9a104ed0888db8617c32b969cc14e685acff79a",
+      "bytes": 1452206
+    },
+    {
+      "kind": "audio",
+      "id": "takeaguess",
+      "title": "Takeaguess",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/takeaguess.mp3",
+      "sourcePath": "site/audio/takeaguess.mp3",
+      "gitBlob": "1b3d3275c6f65387ba94302111b02caf7f84fb53",
+      "bytes": 3060815
+    },
+    {
+      "kind": "audio",
+      "id": "void-droid",
+      "title": "Void Droid",
+      "scope": "shared",
+      "scopeEvidence": "autoTracks consumed by both Web and XR music controls",
+      "localPath": "audio/void-droid.mp3",
+      "sourcePath": "site/audio/void-droid.mp3",
+      "gitBlob": "a1959d8c266b0fcbac1d2772297d45557b5db184",
+      "bytes": 11583359
+    },
+    {
+      "kind": "audio",
+      "id": "tetris-gateway-background",
+      "title": "Tetris Gateway Background",
+      "scope": "xr",
+      "scopeEvidence": "XR gateway AudioDirector exclusively",
+      "localPath": "src/xr/gateway/runtime-assets/audio/tetris-gateway-background.mp3",
+      "sourcePath": "site/src/xr/gateway/runtime-assets/audio/tetris-gateway-background.mp3",
+      "gitBlob": "f127c9032cd648b6183703ff3666ce21d5091ae7",
+      "bytes": 88583451
+    }
+  ],
+  "pending": [
+    {
+      "kind": "audio",
+      "id": "data-overdraw",
+      "title": "Data Overdraw",
+      "scope": "shared",
+      "localPath": "audio/data-overdraw.mp3",
+      "reason": "Not present in published source; supply original in later audio intake"
+    },
+    {
+      "kind": "audio",
+      "id": "megabyte-meditation",
+      "title": "Megabyte Meditation",
+      "scope": "shared",
+      "localPath": "audio/megabyte-meditation.mp3",
+      "reason": "Not present in published source; supply original in later audio intake"
+    },
+    {
+      "kind": "audio",
+      "id": "x68000",
+      "title": "X68000",
+      "scope": "shared",
+      "localPath": "audio/x68000.mp3",
+      "reason": "Not present in published source; supply original in later audio intake"
+    },
+    {
+      "kind": "audio",
+      "id": "bg-loop",
+      "title": "Ethereal Loop",
+      "scope": "web",
+      "localPath": "audio/bg-loop.mp3",
+      "reason": "Referenced fallback music missing from source; supply original in later audio intake"
+    }
+  ],
+  "excluded": [
+    {
+      "localPath": "src/xr/gateway/runtime-assets/audio/xettet-block-positioned.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/DigitaldropEchoe.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/ar immersion initiated.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/card_maximize.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/card_minimize.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/click.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/firstdrop.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/section_selected.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/swipe_left.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/swipe_right.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/vr immersion initiated.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/window_close.mp3",
+      "reason": "System or positional sound effect stays local"
+    },
+    {
+      "localPath": "system_sounds/window_open.mp3",
+      "reason": "System or positional sound effect stays local"
+    }
+  ],
+  "notes": [
+    "Boot tone is dual-use: publish its fallback-playlist copy but retain the local boot sound.",
+    "Scope reflects current source evidence, not presumed future XR parity.",
+    "Images, proxies, sound effects and source repository remain untouched."
+  ]
+}
