@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "polydeck-strata-presentation",
+      "kind": "video",
+      "title": "Polydeck STRATA Presentation",
+      "scope": "unassigned",
+      "legacy": true,
+      "revision": "741d4bc1-ce8b-452e-b3d3-394278007838",
+      "sources": [
+        {
+          "format": "hls",
+          "path": "media/polydeck-strata-presentation/final-037d52fe9d51.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "art-of-the-pour-4k",
+      "kind": "video",
+      "title": "The Art of the Pour — 4K | Jacob Martin",
+      "scope": "unassigned",
+      "legacy": true,
+      "revision": "3681208c-8078-4bde-9864-820399e47c6c",
+      "sources": [
+        {
+          "format": "hls",
+          "path": "media/art-of-the-pour-4k/index.m3u8"
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "kind": "audio",
+      "title": "Start",
+      "scope": "web",
+      "revision": "660832472d8f70ed2d1eb619",
+      "duration": 78.89,
+      "sources": [
+        {
+          "format": "mp3",
+          "path": "streams/audio/start/660832472d8f70ed2d1eb619/track.mp3",
+          "bytes": 1452206,
+          "sha256": "14d4b0feb15e3ecc2f0f2705a77540f49ee5f70ca3169696e6b6d5b9af2c6e8b"
+        }
+      ]
+    }
+  ]
+}
