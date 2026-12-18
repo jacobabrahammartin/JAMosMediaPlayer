@@ -17,7 +17,7 @@
   </style>
 </head>
 <body><main>
-<header><a href="developer.html">← Media Publisher</a><p class="eyebrow">JAMos / Developer workspace · MP02</p><h1>Dedicated media storage</h1><p>Move the existing media library to independent audio and video hosting without uploading each file from your device.</p></header>
+<header><a href="developer.html">← Media Publisher</a><p class="eyebrow">JAMos / Developer workspace · MP02.1</p><h1>Dedicated media storage</h1><p>Move the existing media library to independent audio and video hosting without uploading each file from your device.</p></header>
 <section><h2>Initialize storage &amp; start migration</h2>
   <p>Creates two public, storage-only repositories: <strong>JAMosMediaAudio</strong> and <strong>JAMosMediaVideo</strong>. GitHub Actions copies verified files from the pinned JamOS source. Existing JamOS files, proxies, system effects, artwork and deployments are not changed.</p>
   <label for="token">GitHub token</label><input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter locally — never in chat">
@@ -25,6 +25,7 @@
   <button id="initialize">Initialize &amp; migrate both libraries</button>
   <div class="row"><button id="check" class="secondary">Check migration runs</button><button id="clear" class="secondary">Clear token</button></div>
   <ul id="targets" aria-label="Storage targets"></ul>
+  <p id="setupStatus">Loading inventory…</p>
 </section>
 <section><h2>Verify &amp; register</h2><p>After both Actions runs succeed, verify each hosted asset's integrity manifest and beginning/end byte-range access. Register both libraries in the existing player catalog in a single commit.</p>
   <button id="register">Verify &amp; register hosted assets</button><progress id="progress" value="0" max="1" aria-label="Verification progress"></progress>
@@ -33,5 +34,5 @@
 <section><h2>Individual media links</h2><p id="count">Loading public catalog…</p><button id="refresh" class="secondary">Refresh public links</button>
   <ul id="inventory" aria-label="Media inventory"></ul>
 </section>
-</main><script type="module" src="storage-manager.js"></script></body>
+</main><script type="module" src="storage-manager.js?v=0.6.1"></script></body>
 </html>

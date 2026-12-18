@@ -81,7 +81,7 @@ export function mergeRegistered(catalog, incoming) {
   return validateCatalog({...catalog,entries:[...byKey.values()]});
 }
 
-export async function verifyProgressive(entry, fetcher=fetch) {
+export async function verifyProgressive(entry, fetcher=globalThis.fetch.bind(globalThis)) {
   const source=entry.sources[0], url=directURL(entry);
   const expectedType=entry.kind==='audio'?'audio/':'video/';
   for (const offset of [0,source.bytes-1]) {
@@ -103,9 +103,12 @@ export async function verifyProgressive(entry, fetcher=fetch) {
 export class GitHub {
   #token;
   #fetch;
-  constructor(token, fetcher=fetch) {
+  constructor(token, fetcher=globalThis.fetch) {
     require(typeof token==='string' && token.trim().length>0,'Enter your GitHub token locally.');
-    this.#token=token.trim();this.#fetch=fetcher;
+    this.#token=token.trim();
+    // Window.fetch is a Web IDL method. Storing it directly and invoking it as
+    // this.#fetch would bind the GitHub instance, causing Illegal invocation.
+    this.#fetch=fetcher.bind(globalThis);
   }
   destroy(){ this.#token=''; }
   async request(path, method='GET', body, allow404=false) {
@@ -115,7 +118,8 @@ export class GitHub {
     if(allow404 && response.status===404)return null;
     if(!response.ok) {
       // Never print response bodies: no credential or arbitrary server data in UI.
-      throw Error(method+' '+path+' returned HTTP '+response.status+'. Check token permissions or repository state.');
+      const hint=response.status===401?'GitHub rejected this credential. Enter a valid, unexpired token.':response.status===403?'GitHub denied the operation. Check repository access and the required write permissions.':'Check token permissions or repository state.';
+      throw Error(method+' '+path+' returned HTTP '+response.status+'. '+hint);
     }
     return response.status===204?null:response.json();
   }
@@ -220,7 +224,7 @@ export async function loadBootstrap() {
 export function attachUI() {
   const $=id=>document.getElementById(id);
   let plan, phase='idle';
-  const report=message=>{$('status').textContent=message;};
+  const report=message=>{$('status').textContent=message;const setup=$('setupStatus');if(setup)setup.textContent=message;};
   const controls=['initialize','check','register','refresh','clear'];
   function busy(value){phase=value;controls.forEach(id=>{$(id).disabled=value!=='idle';});$('token').disabled=value!=='idle';}
   const task=fn=>async()=>{if(phase!=='idle')return;busy('running');try{await fn();}catch(error){report(error instanceof Error?error.message:'Operation failed.');}finally{busy('idle');}};

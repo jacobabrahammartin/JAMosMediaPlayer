@@ -98,3 +98,21 @@ test('new repo bootstrap, Pages activation, dispatch and atomic registration are
  assert.equal((await gh.register(entries())).changed,true);
  gh.destroy();await assert.rejects(gh.checkOwner());
 });
+
+test('native Window.fetch receiver is preserved for GitHub API calls',async()=>{
+  let observed=0;
+  // Browser Web IDL native fetch validates its receiver. Node fetch and arrow
+  // mocks are lenient, so explicitly model Chrome's receiver check.
+  function windowFetch(url,options){
+    if(this!==globalThis)throw new TypeError("Failed to execute 'fetch' on 'Window': Illegal invocation");
+    assert.equal(url,'https://api.github.com/user');
+    assert.equal(options.method,'GET');
+    assert.equal(options.headers.Authorization,'Bearer TEST-RECEIVER-ONLY');
+    observed++;
+    return Promise.resolve(new Response(JSON.stringify({login:'jacobabrahammartin'}),{status:200}));
+  }
+  const client=new GitHub('TEST-RECEIVER-ONLY',windowFetch);
+  assert.deepEqual(await client.request('/user'),{login:'jacobabrahammartin'});
+  assert.equal(observed,1);
+  client.destroy();
+});
